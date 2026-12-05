@@ -4,259 +4,345 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kenzo Matsuo — Full-Stack Developer</title>
-<meta name="description" content="Kenzo Matsuo — full-stack developer &amp; math enthusiast. C++ at the core, AI on the frontier.">
+<meta name="description" content="Kenzo Matsuo, full-stack developer and math student at UMass Boston. C++, Python and RAG systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --bg: #0b0d0e;
+    --surface: #101314;
+    --raised: #161a1b;
+    --line: rgba(230,232,230,.08);
+    --line-strong: rgba(230,232,230,.14);
+    --text: #e6e8e6;
+    --text-2: #a3aba5;
+    --muted: #7a827c;
+    --accent: #a3e635;
+    --ease: cubic-bezier(.22,1,.36,1);
+    --sans: 'Space Grotesk', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: #0b0d0e; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
   a { text-decoration: none; color: inherit; }
   button, input { font: inherit; }
-  @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
-  .terminal-launch { border:1px solid #a3e635; background:transparent; color:#a3e635; padding:9px 14px; border-radius:7px; cursor:pointer; font-size:12px; }
-  .terminal-launch:hover, .terminal-launch:focus-visible { background:#a3e635; color:#0b0d0e; outline:none; }
-  .terminal-mode { position:fixed; inset:0; z-index:100; display:none; place-items:center; padding:28px; background:radial-gradient(circle at 50% 0%,#182019 0,#0b0d0e 55%); font-family:'JetBrains Mono',monospace; color:#d7ded8; }
-  .terminal-mode.is-open { display:grid; }
-  .terminal-window { width:min(980px,100%); height:min(720px,calc(100vh - 56px)); display:flex; flex-direction:column; overflow:hidden; border:1px solid #303932; border-radius:12px; background:rgba(8,11,9,.96); box-shadow:0 28px 90px rgba(0,0,0,.55); }
-  .terminal-titlebar { display:flex; align-items:center; gap:8px; min-height:46px; padding:0 15px; border-bottom:1px solid #252c27; background:#121714; }
-  .terminal-dot { width:11px; height:11px; border-radius:50%; display:block; }
-  .terminal-title { flex:1; text-align:center; color:#79827b; font-size:12px; }
-  .terminal-exit { border:0; background:transparent; color:#a3e635; cursor:pointer; padding:6px 8px; font-size:12px; }
-  .terminal-exit:hover, .terminal-exit:focus-visible { color:#d7ff75; outline:1px solid #a3e635; border-radius:4px; }
-  .terminal-output { flex:1; overflow:auto; padding:22px; font-size:13px; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; }
-  .terminal-output a { color:#a3e635; text-decoration:underline; }
-  .terminal-line { display:flex; align-items:flex-start; }
-  .terminal-prompt { color:#a3e635; flex:none; }
-  .terminal-command { color:#eef3ee; }
-  .terminal-muted { color:#768078; }
-  .terminal-error { color:#ff7b72; }
-  .terminal-input-row { display:flex; align-items:center; gap:9px; padding:13px 22px 18px; border-top:1px solid #1d241f; }
-  .terminal-input { flex:1; min-width:0; border:0; outline:0; background:transparent; color:#eef3ee; caret-color:#a3e635; font-size:13px; }
-  .terminal-run { border:1px solid #344038; border-radius:5px; background:#182019; color:#a3e635; padding:6px 10px; cursor:pointer; font-size:11px; }
-  .terminal-run:hover, .terminal-run:focus-visible { border-color:#a3e635; outline:none; }
-  body.terminal-open { overflow:hidden; }
-  @media (max-width:768px){
-    .hero{ grid-template-columns:1fr !important; padding:28px 20px 40px !important; gap:28px !important; }
-    .hero h1{ font-size:54px !important; }
-    .portrait{ min-height:300px !important; order:-1; }
-    .stats{ grid-template-columns:1fr 1fr !important; }
-    .stats > div{ padding:20px !important; }
-    .stats > div:nth-child(2){ border-right:none !important; }
-    .stats > div:nth-child(1),.stats > div:nth-child(2){ border-bottom:1px solid #1b201d !important; }
-    .sec{ padding:44px 20px !important; }
-    .about{ grid-template-columns:1fr !important; gap:34px !important; }
-    .expgrid{ grid-template-columns:1fr !important; gap:22px !important; }
-    .expbody{ border-left:none !important; padding-left:0 !important; }
-    .projgrid{ grid-template-columns:1fr !important; }
-    .span2{ grid-column:auto !important; }
-    .edugrid{ grid-template-columns:1fr !important; gap:24px !important; }
-    .contact{ flex-direction:column; align-items:flex-start !important; }
-    .navlinks{ display:none !important; }
-    .terminal-mode{ padding:0; }
-    .terminal-window{ width:100%; height:100vh; border:0; border-radius:0; }
-    .terminal-output{ padding:18px; }
-    .terminal-input-row{ padding:12px 18px 18px; }
-    .footbar{ flex-direction:column; gap:8px; align-items:flex-start !important; text-align:left; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+
+  /* nav */
+  #revealzone { position: fixed; top: 0; left: 0; right: 0; height: 28px; z-index: 49; }
+  .topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 40px; border-bottom: 1px solid var(--line); background: rgba(11,13,14,.88); backdrop-filter: blur(8px); font-family: var(--mono); transition: transform .3s var(--ease); }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--accent); }
+  .navlinks { display: flex; gap: 32px; font-size: 13px; }
+  .navlinks a { color: var(--text-2); transition: color .15s var(--ease); }
+  .navlinks a:hover { color: var(--text); }
+  .terminal-launch { height: 32px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: transparent; color: var(--text); font-family: var(--mono); font-size: 12px; cursor: pointer; transition: color .15s var(--ease), border-color .15s var(--ease); }
+  .terminal-launch:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 8px; font-family: var(--mono); font-size: 14px; cursor: pointer; transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease), transform .12s var(--ease); }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--accent); color: var(--bg); font-weight: 500; border: 0; }
+  .btn-primary:hover { background: #b4ef4f; }
+  .btn-secondary { background: var(--raised); color: var(--text); border: 1px solid var(--line-strong); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+  .btn-secondary:hover { border-color: rgba(230,232,230,.24); }
+
+  /* hero */
+  .hero { padding: 128px 40px 96px; border-bottom: 1px solid var(--line); }
+  .eyebrow { margin: 0 0 24px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .hero h1 { margin: 0; font-size: 80px; line-height: 1; font-weight: 500; letter-spacing: -.03em; }
+  .hero h1 span { color: var(--muted); }
+  .lede { max-width: 30rem; margin: 24px 0 40px; font-size: 18px; line-height: 28px; color: var(--text-2); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid var(--line); }
+  .stats > div { padding: 24px 40px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; }
+  .stat-figure { font-size: 32px; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .stat-label { margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  /* sections */
+  .sec { padding: 64px 40px; border-bottom: 1px solid var(--line); }
+  .label { display: flex; align-items: baseline; gap: 12px; margin: 0 0 24px; font-family: var(--mono); font-size: 13px; font-weight: 400; color: var(--text); }
+  .label .n { color: var(--muted); }
+  .label .cmd { color: var(--muted); }
+  .label .cmd::before { content: "$ "; color: var(--accent); }
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .prose { margin: 0 0 16px; font-size: 16px; line-height: 1.7; color: var(--text); }
+  .prose.quiet { margin: 0; font-size: 15px; color: var(--text-2); }
+  .stack { display: flex; flex-direction: column; gap: 24px; }
+  .group-name { margin-bottom: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .terms { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 13px; line-height: 20px; color: var(--text-2); }
+  .terms .core { color: var(--text); }
+  .terms .core::after { content: " core"; color: var(--muted); font-size: 12px; }
+
+  /* experience */
+  .expgrid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; }
+  .org { margin: 0 0 8px; font-size: 28px; line-height: 1.15; font-weight: 500; }
+  .meta { margin: 0 0 4px; font-size: 15px; color: var(--text-2); }
+  .role { margin: 12px 0 4px; font-family: var(--mono); font-size: 13px; color: var(--text); }
+  .date { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .expbody { padding-left: 40px; border-left: 1px solid var(--line); }
+  .log { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .log li { display: flex; gap: 12px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .log li::before { content: "+"; flex: none; font-family: var(--mono); color: var(--muted); }
+  .expbody .terms { margin-top: 24px; }
+
+  /* projects */
+  .projgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .card.span2 { grid-column: span 2; }
+  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+  .card h3 { margin: 0; font-size: 22px; font-weight: 500; }
+  .tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .card p { max-width: 720px; margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: var(--text-2); }
+  .built { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .links { display: flex; gap: 20px; margin-top: auto; padding-top: 16px; font-family: var(--mono); font-size: 13px; }
+  .links a { color: var(--text); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; transition: color .15s var(--ease), border-color .15s var(--ease); }
+  .links a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* education */
+  .edugrid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; }
+  .edugrid h3 { margin: 0 0 8px; font-size: 24px; font-weight: 500; }
+  .edugrid .date { margin-top: 8px; }
+
+  /* contact */
+  .contact { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; border-bottom: 0; }
+  .contact-title { margin: 0 0 12px; font-size: 44px; line-height: 1.1; font-weight: 500; letter-spacing: -.02em; }
+  .email { font-family: var(--mono); font-size: 16px; color: var(--text-2); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; transition: color .15s var(--ease), border-color .15s var(--ease); }
+  .email:hover { color: var(--text); border-color: var(--text-2); }
+  .social { display: flex; gap: 12px; }
+
+  /* footer */
+  .footbar { display: flex; align-items: center; justify-content: space-between; padding: 24px 40px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  /* terminal playground */
+  .terminal-mode { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 32px; background: rgba(6,8,8,.88); font-family: var(--mono); color: #d7ded8; }
+  .terminal-mode.is-open { display: grid; }
+  .terminal-window { width: min(980px,100%); height: min(720px,calc(100vh - 64px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #2a312c; border-radius: 12px; background: #080b09; box-shadow: 0 24px 64px rgba(0,0,0,.5); }
+  .terminal-titlebar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-bottom: 1px solid #1f2622; background: #111513; }
+  .terminal-dot { display: block; width: 12px; height: 12px; border-radius: 50%; }
+  .terminal-title { flex: 1; text-align: center; font-size: 12px; color: #79827b; }
+  .terminal-exit { padding: 4px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--text-2); font-size: 12px; cursor: pointer; transition: color .15s var(--ease); }
+  .terminal-exit:hover { color: var(--accent); }
+  .terminal-output { flex: 1; overflow: auto; padding: 24px; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .terminal-output a { color: var(--accent); text-decoration: underline; }
+  .terminal-line { display: flex; align-items: flex-start; }
+  .terminal-prompt { flex: none; color: var(--accent); }
+  .terminal-command { color: #eef3ee; }
+  .terminal-muted { color: #768078; }
+  .terminal-error { color: #ff7b72; }
+  .terminal-input-row { display: flex; align-items: center; gap: 8px; padding: 12px 24px 20px; border-top: 1px solid #1d241f; }
+  .terminal-input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #eef3ee; caret-color: var(--accent); font-size: 13px; }
+  .terminal-run { height: 28px; padding: 0 12px; border: 1px solid #344038; border-radius: 6px; background: #161c18; color: var(--text-2); font-size: 12px; cursor: pointer; transition: color .15s var(--ease), border-color .15s var(--ease); }
+  .terminal-run:hover { color: var(--accent); border-color: var(--accent); }
+  body.terminal-open { overflow: hidden; }
+
+  /* one entrance */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise .4s var(--ease) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  }
+
+  @media (max-width: 768px) {
+    .topbar { height: 56px; padding: 0 20px; }
+    .navlinks { display: none; }
+    .hero { padding: 64px 20px 48px; }
+    .hero h1 { font-size: 44px; }
+    .lede { font-size: 16px; line-height: 24px; margin: 20px 0 32px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats > div { padding: 20px; }
+    .stats > div:nth-child(2) { border-right: 0; }
+    .stats > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .sec { padding: 48px 20px; }
+    .about, .expgrid, .edugrid { grid-template-columns: 1fr; gap: 32px; }
+    .expbody { border-left: 0; padding-left: 0; }
+    .projgrid { grid-template-columns: 1fr; }
+    .card.span2 { grid-column: auto; }
+    .contact { flex-direction: column; align-items: flex-start; }
+    .contact-title { font-size: 32px; }
+    .footbar { flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px 20px; }
+    .terminal-mode { padding: 0; }
+    .terminal-window { width: 100%; height: 100vh; border: 0; border-radius: 0; }
+    .terminal-output { padding: 20px; }
+    .terminal-input-row { padding: 12px 20px 20px; }
   }
 </style>
 </head>
 <body>
 
-<div style="background:#0b0d0e; color:#e6e8e6; font-family:'Space Grotesk',sans-serif; min-height:100vh;">
-  <div id="revealzone" style="position:fixed; top:0; left:0; right:0; height:28px; z-index:49;"></div>
-  <div style="max-width:1240px; margin:0 auto;">
+<div id="revealzone"></div>
+<div class="wrap">
 
-    <!-- topbar -->
-    <div id="topbar" style="position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:18px 40px; border-bottom:1px solid #1b201d; background:rgba(11,13,14,.85); backdrop-filter:blur(10px); font-family:'JetBrains Mono',monospace; transition:transform .32s ease;">
-      <a href="#home" style="display:flex; align-items:center; gap:12px; font-size:14px; color:#a3e635;">
-        <span style="width:9px;height:9px;border-radius:50%;background:#a3e635;display:inline-block;"></span>
-        kenzo@matsuo:~$
-      </a>
-      <div class="navlinks" style="display:flex; gap:28px; font-size:13px;">
-        <a href="#about" style="color:#9aa39d;">./about</a>
-        <a href="#experience" style="color:#9aa39d;">./experience</a>
-        <a href="#projects" style="color:#9aa39d;">./projects</a>
-        <a href="#education" style="color:#9aa39d;">./education</a>
-        <a href="#contact" style="color:#9aa39d;">./contact</a>
-      </div>
-      <button class="terminal-launch" type="button" data-open-terminal aria-haspopup="dialog">terminal_mode()</button>
+  <!-- topbar -->
+  <nav id="topbar" class="topbar">
+    <a href="#home" class="logo">kenzo@matsuo:~$</a>
+    <div class="navlinks">
+      <a href="#about">./about</a>
+      <a href="#experience">./experience</a>
+      <a href="#projects">./projects</a>
+      <a href="#education">./education</a>
+      <a href="#contact">./contact</a>
     </div>
+    <button class="terminal-launch" type="button" data-open-terminal aria-haspopup="dialog">terminal_mode()</button>
+  </nav>
 
-    <!-- hero -->
-    <div id="home" class="hero" style="padding:80px 40px 64px; display:grid; grid-template-columns:1.4fr .9fr; gap:48px; border-bottom:1px solid #1b201d;">
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#a3e635; letter-spacing:.14em; margin-bottom:22px;">// full-stack developer &amp; math enthusiast</div>
-        <h1 style="font-size:84px; line-height:.98; font-weight:700; margin:0 0 8px; letter-spacing:-.03em;">Kenzo<br><span style="color:#5b635d;">Matsuo</span></h1>
-        <p style="max-width:460px; color:#9aa39d; font-size:18px; line-height:1.6; margin:26px 0 36px;">I build fast, responsive applications — turning ideas into shipped systems. C++ at the core, AI on the frontier.</p>
-        <div style="display:flex; gap:14px; flex-wrap:wrap; font-family:'JetBrains Mono',monospace; font-size:14px;">
-          <a href="#contact" style="background:#a3e635; color:#0b0d0e; font-weight:600; padding:14px 24px; border-radius:8px;">get_in_touch()</a>
-          <a href="https://github.com/Yoken0" style="border:1px solid #2a312c; color:#e6e8e6; padding:14px 24px; border-radius:8px;">view_source →</a>
-          <button class="terminal-launch" type="button" data-open-terminal>try_terminal()</button>
-        </div>
-      </div>
-      <div class="portrait" style="border:1px solid #1b201d; border-radius:10px; overflow:hidden; background:linear-gradient(150deg,#14181a,#0b0d0e); position:relative;">
-        <div style="position:absolute; top:12px; left:14px; font-family:'JetBrains Mono',monospace; font-size:11px; color:#6b726e; z-index:2;">portrait.png</div>
-        <img src="static/logo2.png" alt="Kenzo Matsuo" style="width:100%; height:100%; min-height:360px; object-fit:cover; object-position:top; filter:grayscale(.3) contrast(1.05);">
+  <!-- hero -->
+  <header id="home" class="hero">
+    <div class="rise">
+      <p class="eyebrow">// full-stack developer, CS and math at UMass Boston</p>
+      <h1>Kenzo<br><span>Matsuo</span></h1>
+      <p class="lede">I build fast, responsive applications, from a C++ neural network library to a RAG assistant that reads 1,000+ documents a day.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-primary">get_in_touch()</a>
+        <button class="btn btn-secondary" type="button" data-open-terminal aria-haspopup="dialog">try_terminal()</button>
       </div>
     </div>
+  </header>
 
-    <!-- stats strip -->
-    <div class="stats" style="display:grid; grid-template-columns:repeat(4,1fr); font-family:'JetBrains Mono',monospace; border-bottom:1px solid #1b201d;">
-      <div style="padding:26px 40px; border-right:1px solid #1b201d;"><div style="font-size:32px; color:#a3e635; font-family:'Space Grotesk';font-weight:600;">4+</div><div style="font-size:12px; color:#6b726e; margin-top:4px;">years building</div></div>
-      <div style="padding:26px 40px; border-right:1px solid #1b201d;"><div style="font-size:32px; color:#a3e635; font-family:'Space Grotesk';font-weight:600;">1k+</div><div style="font-size:12px; color:#6b726e; margin-top:4px;">docs/day · RAG</div></div>
-      <div style="padding:26px 40px; border-right:1px solid #1b201d;"><div style="font-size:32px; color:#a3e635; font-family:'Space Grotesk';font-weight:600;">9</div><div style="font-size:12px; color:#6b726e; margin-top:4px;">languages</div></div>
-      <div style="padding:26px 40px;"><div style="font-size:32px; color:#a3e635; font-family:'Space Grotesk';font-weight:600;">5</div><div style="font-size:12px; color:#6b726e; margin-top:4px;">shipped projects</div></div>
+  <!-- stats strip -->
+  <section class="stats" aria-label="At a glance">
+    <div><div class="stat-figure">4+</div><div class="stat-label">years building</div></div>
+    <div><div class="stat-figure">1k+</div><div class="stat-label">docs a day through Pike</div></div>
+    <div><div class="stat-figure">9</div><div class="stat-label">languages</div></div>
+    <div><div class="stat-figure">5</div><div class="stat-label">shipped projects</div></div>
+  </section>
+
+  <!-- about + stack -->
+  <section id="about" class="sec about">
+    <div>
+      <h2 class="label"><span class="n">01</span>About</h2>
+      <p class="prose">A developer and mathematics enthusiast with 4+ years creating dynamic, responsive applications. I specialize in C++ with a strong footing across front-end and back-end.</p>
+      <p class="prose quiet">Recently focused on AI and ML, building RAG-powered systems that process thousands of documents daily. Off the keyboard: hiking, gaming, and chasing clean, provable code.</p>
     </div>
-
-    <!-- about + skills -->
-    <div id="about" class="sec about" style="padding:64px 40px; display:grid; grid-template-columns:1fr 1fr; gap:56px; border-bottom:1px solid #1b201d;">
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#a3e635; letter-spacing:.14em; margin-bottom:20px;">01 / ABOUT</div>
-        <p style="color:#c3c9c4; font-size:16px; line-height:1.7; margin:0 0 18px;">A developer and mathematics enthusiast with 4+ years creating dynamic, responsive applications. I specialize in C++ with a strong footing across front-end and back-end.</p>
-        <p style="color:#9aa39d; font-size:15px; line-height:1.7; margin:0;">Recently focused on AI/ML — building RAG-powered systems that process thousands of documents daily. Off the keyboard: hiking, gaming, and chasing clean, provable code.</p>
-      </div>
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#a3e635; letter-spacing:.14em; margin-bottom:20px;">02 / STACK</div>
-        <div style="display:flex; flex-direction:column; gap:16px;">
-          <div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#6b726e; margin-bottom:9px;">languages</div>
-            <div style="display:flex; flex-wrap:wrap; gap:7px;">
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Python</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#0b0d0e; background:#a3e635; padding:5px 11px; border-radius:6px;">C++</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">JavaScript</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">TypeScript</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Java</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">C</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Coq</span>
-            </div>
-          </div>
-          <div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#6b726e; margin-bottom:9px;">tools &amp; frameworks</div>
-            <div style="display:flex; flex-wrap:wrap; gap:7px;">
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">React</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Node.js</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Flask</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">MongoDB</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">PyTorch</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Vertex AI</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Next.js</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Unix/Linux</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Git</span>
-            </div>
-          </div>
-          <div>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#6b726e; margin-bottom:9px;">concepts</div>
-            <div style="display:flex; flex-wrap:wrap; gap:7px;">
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Artificial Intelligence</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Agentic AI</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">TDD</span>
-              <span style="font-family:'JetBrains Mono';font-size:12px; color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Cloud</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- experience -->
-    <div id="experience" class="sec" style="padding:64px 40px; border-bottom:1px solid #1b201d;">
-      <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#a3e635; letter-spacing:.14em; margin-bottom:28px;">02 / EXPERIENCE <span style="color:#3d443f;">— git log --work</span></div>
-      <div class="expgrid" style="display:grid; grid-template-columns:280px 1fr; gap:40px;">
+    <div>
+      <h2 class="label"><span class="n">02</span>Stack</h2>
+      <div class="stack">
         <div>
-          <h3 style="margin:0 0 6px; font-size:26px; font-weight:600;">Merck</h3>
-          <p style="margin:0 0 4px; color:#c3c9c4; font-size:15px;">MilliporeSigma · B&amp;I team</p>
-          <p style="margin:0 0 14px; color:#a3e635; font-family:'JetBrains Mono'; font-size:13px;">Data Analyst — Intern</p>
-          <p style="margin:0; color:#6b726e; font-family:'JetBrains Mono'; font-size:12px;">Jun 2026 – Aug 2026</p>
-        </div>
-        <div class="expbody" style="border-left:1px solid #1b201d; padding-left:36px;">
-          <ul style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:16px;">
-            <li style="display:flex; gap:12px; color:#c3c9c4; font-size:15px; line-height:1.6;"><span style="color:#a3e635; font-family:'JetBrains Mono';">+</span> Helped build 2 AI agents to support the Business &amp; Intelligence team's workflows.</li>
-            <li style="display:flex; gap:12px; color:#c3c9c4; font-size:15px; line-height:1.6;"><span style="color:#a3e635; font-family:'JetBrains Mono';">+</span> Created multiple dashboards and internal websites used across the company.</li>
-            <li style="display:flex; gap:12px; color:#c3c9c4; font-size:15px; line-height:1.6;"><span style="color:#a3e635; font-family:'JetBrains Mono';">+</span> Developed a system for employee reach-out and internal communication.</li>
-            <li style="display:flex; gap:12px; color:#c3c9c4; font-size:15px; line-height:1.6;"><span style="color:#a3e635; font-family:'JetBrains Mono';">+</span> Built a ready-to-use toolbox for generating graphs and visuals.</li>
+          <div class="group-name">languages</div>
+          <ul class="terms">
+            <li class="core">C++</li><li>Python</li><li>JavaScript</li><li>TypeScript</li><li>Java</li><li>C</li><li>Coq</li>
           </ul>
-          <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:22px; font-family:'JetBrains Mono'; font-size:12px;">
-            <span style="color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Data Analysis</span>
-            <span style="color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">AI Agents</span>
-            <span style="color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Dashboards</span>
-            <span style="color:#cdd3ce; border:1px solid #2a312c; padding:5px 11px; border-radius:6px;">Data Viz</span>
-          </div>
+        </div>
+        <div>
+          <div class="group-name">tools and frameworks</div>
+          <ul class="terms">
+            <li>React</li><li>Node.js</li><li>Flask</li><li>MongoDB</li><li>PyTorch</li><li>Vertex AI</li><li>Next.js</li><li>Unix/Linux</li><li>Git</li>
+          </ul>
+        </div>
+        <div>
+          <div class="group-name">concepts</div>
+          <ul class="terms">
+            <li>Artificial intelligence</li><li>Agentic AI</li><li>TDD</li><li>Cloud</li>
+          </ul>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- projects -->
-    <div id="projects" class="sec" style="padding:64px 40px; border-bottom:1px solid #1b201d;">
-      <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#a3e635; letter-spacing:.14em; margin-bottom:28px;">03 / PROJECTS <span style="color:#3d443f;">— ls -la ~/work</span></div>
-      <div class="projgrid" style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-        <div style="border:1px solid #1b201d; border-radius:10px; padding:26px; background:#0e1113;">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;"><h3 style="margin:0; font-size:22px; font-weight:600;">Pike</h3><span style="font-family:'JetBrains Mono';font-size:11px;color:#a3e635;">RAG</span></div>
-          <p style="color:#9aa39d; font-size:14px; line-height:1.6; margin:0 0 14px;">RAG-powered assistant sourcing knowledge via scraping + uploads — 1,000+ docs/day. Vertex AI drives the chat, +15% accuracy over baseline.</p>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; font-family:'JetBrains Mono'; font-size:11px; color:#6b726e;"><span>Python</span>·<span>TypeScript</span>·<span>Vertex AI</span></div>
-          <div style="display:flex; gap:16px;"><a href="https://github.com/Yoken0/pike" style="display:inline-block; margin-top:16px; font-family:'JetBrains Mono'; font-size:12px; color:#a3e635;">→ source</a><a href="https://pike-15zm.onrender.com/" style="display:inline-block; margin-top:16px; font-family:'JetBrains Mono'; font-size:12px; color:#a3e635;">→ live demo</a></div>
-        </div>
-        <div style="border:1px solid #1b201d; border-radius:10px; padding:26px; background:#0e1113;">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;"><h3 style="margin:0; font-size:22px; font-weight:600;">NN Library</h3><span style="font-family:'JetBrains Mono';font-size:11px;color:#a3e635;">C++</span></div>
-          <p style="color:#9aa39d; font-size:14px; line-height:1.6; margin:0 0 14px;">Neural network library from scratch — custom Tensor class (+25% perf), 6 modular layers, manual backprop, 95% digit-recognition accuracy.</p>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; font-family:'JetBrains Mono'; font-size:11px; color:#6b726e;"><span>C++</span>·<span>STL only</span></div>
-          <div style="display:flex; gap:16px;"><a href="https://github.com/Yoken0/NN_library/" style="display:inline-block; margin-top:16px; font-family:'JetBrains Mono'; font-size:12px; color:#a3e635;">→ source</a><a href="https://yoken0.github.io/NN_library/" style="display:inline-block; margin-top:16px; font-family:'JetBrains Mono'; font-size:12px; color:#a3e635;">→ live demo</a></div>
-        </div>
-        <div style="border:1px solid #1b201d; border-radius:10px; padding:26px; background:#0e1113;">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;"><h3 style="margin:0; font-size:22px; font-weight:600;">Algorithm Visualizer</h3><span style="font-family:'JetBrains Mono';font-size:11px;color:#a3e635;">demo</span></div>
-          <p style="color:#9aa39d; font-size:14px; line-height:1.6; margin:0 0 14px;">Interactive visualizer for sorting (Bubble, Quick, Merge) and graph algorithms (Dijkstra, BFS, DFS) with real-time, color-coded animations.</p>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; font-family:'JetBrains Mono'; font-size:11px; color:#6b726e;"><span>JavaScript</span>·<span>HTML5</span>·<span>CSS3</span></div>
-          <div style="display:flex; gap:16px;"><a href="https://github.com/Yoken0/Algorithm-Visualizer" style="display:inline-block; margin-top:16px; font-family:'JetBrains Mono'; font-size:12px; color:#a3e635;">→ source</a><a href="https://yoken0.github.io/Algorithm-Visualizer/" style="display:inline-block; margin-top:16px; font-family:'JetBrains Mono'; font-size:12px; color:#a3e635;">→ live demo</a></div>
-        </div>
-        <div style="border:1px solid #1b201d; border-radius:10px; padding:26px; background:#0e1113;">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;"><h3 style="margin:0; font-size:22px; font-weight:600;">py_git</h3><span style="font-family:'JetBrains Mono';font-size:11px;color:#a3e635;">VCS</span></div>
-          <p style="color:#9aa39d; font-size:14px; line-height:1.6; margin:0 0 14px;">Version control software with branch management, efficient diff algorithms, and an intuitive CLI. Documented for scalability.</p>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; font-family:'JetBrains Mono'; font-size:11px; color:#6b726e;"><span>Python</span></div>
-          <a href="https://github.com/Yoken0/py_git" style="display:inline-block; margin-top:16px; font-family:'JetBrains Mono'; font-size:12px; color:#a3e635;">→ github.com/Yoken0/py_git</a>
-        </div>
-        <div class="span2" style="border:1px solid #1b201d; border-radius:10px; padding:26px; background:#0e1113; grid-column:span 2;">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;"><h3 style="margin:0; font-size:22px; font-weight:600;">Recipe Search Web App</h3><span style="font-family:'JetBrains Mono';font-size:11px;color:#a3e635;">full-stack</span></div>
-          <p style="color:#9aa39d; font-size:14px; line-height:1.6; margin:0 0 14px; max-width:720px;">Advanced recipe search with filtering, efficient query optimization, and a responsive interface — backed by MongoDB and thorough technical docs.</p>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; font-family:'JetBrains Mono'; font-size:11px; color:#6b726e;"><span>Python</span>·<span>Flask</span>·<span>JavaScript</span>·<span>MongoDB</span></div>
-          <a href="https://github.com/ericanderson85/RecipeGenerator" style="display:inline-block; margin-top:16px; font-family:'JetBrains Mono'; font-size:12px; color:#a3e635;">→ github.com/ericanderson85/RecipeGenerator</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- education -->
-    <div id="education" class="sec edugrid" style="padding:64px 40px; display:grid; grid-template-columns:1fr 1.3fr; gap:48px; border-bottom:1px solid #1b201d;">
+  <!-- experience -->
+  <section id="experience" class="sec">
+    <h2 class="label"><span class="n">03</span>Experience <span class="cmd">git log --work</span></h2>
+    <div class="expgrid">
       <div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#a3e635; letter-spacing:.14em; margin-bottom:20px;">04 / EDUCATION</div>
-        <h3 style="margin:0 0 6px; font-size:24px; font-weight:600;">UMass Boston</h3>
-        <p style="margin:0; color:#c3c9c4; font-size:15px;">B.S. Computer Science · Minor in Mathematics</p>
-        <p style="margin:6px 0 0; color:#6b726e; font-family:'JetBrains Mono'; font-size:12px;">Junior Year · 2023 – Present</p>
+        <h3 class="org">Merck</h3>
+        <p class="meta">MilliporeSigma · B&amp;I team</p>
+        <p class="role">Data Analyst Intern</p>
+        <p class="date">Jun 2026 – Aug 2026</p>
       </div>
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#6b726e;">coursework &amp; strengths</div>
-        <div style="color:#9aa39d; font-size:14px; line-height:1.7;">Calculus I–III · Linear Algebra I &amp; II · Probability &amp; Statistics · mathematical modeling · formal verification &amp; proofs · algorithms &amp; data structures.</div>
-      </div>
-    </div>
-
-    <!-- contact -->
-    <div id="contact" class="sec contact" style="padding:64px 40px; display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap;">
-      <div>
-        <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#a3e635; letter-spacing:.14em; margin-bottom:14px;">05 / CONTACT</div>
-        <h2 style="margin:0 0 6px; font-size:44px; font-weight:700; letter-spacing:-.02em;">Let's build something.<span style="color:#a3e635; animation:blink 1s step-end infinite;">_</span></h2>
-        <a href="mailto:kenzomatsuo@gmail.com" style="font-family:'JetBrains Mono'; font-size:16px; color:#9aa39d;">kenzomatsuo@gmail.com</a>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:10px; font-family:'JetBrains Mono'; font-size:13px;">
-        <a href="https://github.com/Yoken0" style="border:1px solid #2a312c; padding:12px 20px; border-radius:8px; color:#e6e8e6;">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/kenzo-matsuo/" style="border:1px solid #2a312c; padding:12px 20px; border-radius:8px; color:#e6e8e6;">LinkedIn ↗</a>
+      <div class="expbody">
+        <ul class="log">
+          <li>Helped build 2 AI agents to support the Business &amp; Intelligence team's workflows.</li>
+          <li>Created multiple dashboards and internal websites used across the company.</li>
+          <li>Developed a system for employee reach-out and internal communication.</li>
+          <li>Built a ready-to-use toolbox for generating graphs and visuals.</li>
+        </ul>
+        <ul class="terms">
+          <li>Data analysis</li><li>AI agents</li><li>Dashboards</li><li>Data viz</li>
+        </ul>
       </div>
     </div>
+  </section>
 
-    <!-- footer -->
-    <div class="footbar" style="padding:24px 40px; border-top:1px solid #1b201d; display:flex; align-items:center; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:12px; color:#6b726e;">
-      <span>© 2026 Kenzo Matsuo — all rights reserved</span>
-      <span style="color:#a3e635;">built from scratch ▸</span>
+  <!-- projects -->
+  <section id="projects" class="sec">
+    <h2 class="label"><span class="n">04</span>Projects <span class="cmd">ls -la ~/work</span></h2>
+    <div class="projgrid">
+      <article class="card span2">
+        <div class="card-head"><h3>kenAI</h3><span class="tag">LLM · newest</span></div>
+        <p>A language model built and trained from scratch: byte-level BPE tokenizer, causal self-attention, Transformer blocks, training loop and sampling all written by hand on top of PyTorch tensors. The 36M-parameter model, trained on FineWeb-Edu, reaches 3.17 validation loss per token and writes fluent web prose.</p>
+        <div class="built">Python · PyTorch · CUDA / Apple MPS</div>
+        <div class="links"><a href="https://github.com/Yoken0/kenAI">source</a></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>Pike</h3><span class="tag">RAG</span></div>
+        <p>RAG-powered assistant sourcing knowledge via scraping and uploads, 1,000+ docs a day. Vertex AI drives the chat, +15% accuracy over baseline.</p>
+        <div class="built">Python · TypeScript · Vertex AI</div>
+        <div class="links"><a href="https://github.com/Yoken0/pike">source</a><a href="https://pike-15zm.onrender.com/">live demo</a></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>NN Library</h3><span class="tag">C++</span></div>
+        <p>Neural network library from scratch: custom Tensor class (+25% perf), 6 modular layers, manual backprop, 95% digit-recognition accuracy.</p>
+        <div class="built">C++ · STL only</div>
+        <div class="links"><a href="https://github.com/Yoken0/NN_library/">source</a><a href="https://yoken0.github.io/NN_library/">live demo</a></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>Algorithm Visualizer</h3><span class="tag">demo</span></div>
+        <p>Interactive visualizer for sorting (Bubble, Quick, Merge) and graph algorithms (Dijkstra, BFS, DFS) with real-time, color-coded animations.</p>
+        <div class="built">JavaScript · HTML5 · CSS3</div>
+        <div class="links"><a href="https://github.com/Yoken0/Algorithm-Visualizer">source</a><a href="https://yoken0.github.io/Algorithm-Visualizer/">live demo</a></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>py_git</h3><span class="tag">VCS</span></div>
+        <p>Version control software with branch management, efficient diff algorithms, and an intuitive CLI. Documented for scalability.</p>
+        <div class="built">Python</div>
+        <div class="links"><a href="https://github.com/Yoken0/py_git">source</a></div>
+      </article>
+      <article class="card span2">
+        <div class="card-head"><h3>Recipe Search Web App</h3><span class="tag">full-stack</span></div>
+        <p>Advanced recipe search with filtering, efficient query optimization, and a responsive interface, backed by MongoDB and thorough technical docs.</p>
+        <div class="built">Python · Flask · JavaScript · MongoDB</div>
+        <div class="links"><a href="https://github.com/ericanderson85/RecipeGenerator">source</a></div>
+      </article>
     </div>
+  </section>
 
-  </div>
+  <!-- education -->
+  <section id="education" class="sec edugrid">
+    <div>
+      <h2 class="label"><span class="n">05</span>Education</h2>
+      <h3>UMass Boston</h3>
+      <p class="meta">B.S. Computer Science · Minor in Mathematics</p>
+      <p class="date">Junior year · 2023 – present</p>
+    </div>
+    <div>
+      <div class="group-name">coursework and strengths</div>
+      <p class="prose quiet">Calculus I–III · Linear Algebra I &amp; II · Probability &amp; Statistics · mathematical modeling · formal verification &amp; proofs · algorithms &amp; data structures</p>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section id="contact" class="sec contact">
+    <div>
+      <h2 class="label"><span class="n">06</span>Contact</h2>
+      <p class="contact-title">Let's build something</p>
+      <a href="mailto:kenzomatsuo@gmail.com" class="email">kenzomatsuo@gmail.com</a>
+    </div>
+    <div class="social">
+      <a href="https://github.com/Yoken0" class="btn btn-secondary">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/kenzo-matsuo/" class="btn btn-secondary">LinkedIn ↗</a>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer class="footbar">
+    <span>© 2026 Kenzo Matsuo</span>
+    <span>built from scratch</span>
+  </footer>
+
 </div>
 
 <section id="terminalMode" class="terminal-mode" role="dialog" aria-modal="true" aria-labelledby="terminalTitle" aria-hidden="true">
@@ -311,7 +397,7 @@
     type:'dir', children:{
       about:{type:'dir',children:{'bio.txt':{type:'file',content:'Full-stack developer and mathematics enthusiast.\nC++ at the core, AI on the frontier.'},'skills.txt':{type:'file',content:'Languages: C++, Python, JavaScript, TypeScript, Java, C, Coq\nTools: React, Node.js, Flask, MongoDB, PyTorch, Vertex AI, Git'}}},
       experience:{type:'dir',children:{'merck.txt':{type:'file',content:'Data Analyst Intern — MilliporeSigma, B&I team (Jun–Aug 2026)\nBuilt AI agents, dashboards, internal websites, and data-visualization tools.'}}},
-      projects:{type:'dir',children:{'pike.txt':{type:'file',content:'RAG assistant processing 1,000+ documents/day with Vertex AI.'},'nn-library.txt':{type:'file',content:'C++ neural-network library built from scratch using only the STL.'},'algorithm-visualizer.txt':{type:'file',content:'Interactive sorting and graph algorithm visualizer.'},'py-git.txt':{type:'file',content:'Version-control software with branches, diffs, and a CLI.'}}},
+      projects:{type:'dir',children:{'kenai.txt':{type:'file',content:'Newest. A decoder-only Transformer LLM built and trained from scratch.\n36M parameters on FineWeb-Edu, 3.17 validation loss per token.\nhttps://github.com/Yoken0/kenAI'},'pike.txt':{type:'file',content:'RAG assistant processing 1,000+ documents/day with Vertex AI.'},'nn-library.txt':{type:'file',content:'C++ neural-network library built from scratch using only the STL.'},'algorithm-visualizer.txt':{type:'file',content:'Interactive sorting and graph algorithm visualizer.'},'py-git.txt':{type:'file',content:'Version-control software with branches, diffs, and a CLI.'}}},
       education:{type:'dir',children:{'umass-boston.txt':{type:'file',content:'B.S. Computer Science · Minor in Mathematics\nUMass Boston · 2023–Present'}}},
       contact:{type:'dir',children:{'email.txt':{type:'file',content:'kenzomatsuo@gmail.com'},'github.txt':{type:'file',content:'https://github.com/Yoken0'},'linkedin.txt':{type:'file',content:'https://www.linkedin.com/in/kenzo-matsuo/'}}},
       'README.txt':{type:'file',content:'Welcome to Kenzo Matsuo’s portfolio.\nRun help to see available commands, or try: cd projects && ls'}
